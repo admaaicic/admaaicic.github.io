@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Penerbit Al Azhar Int CIC - menerbitkan gagasan, mencerdaskan generasi.">
+  <title>Penerbit Al Azhar Int CIC | Menerbitkan Gagasan</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <style>
+    :root {
+      --ink: #10130f;
+      --ink-soft: #1b2019;
+      --paper: #f5f0e5;
+      --paper-deep: #e8ddc7;
+      --lime: #a8f46c;
+      --lime-strong: #73e33a;
+      --gold: #e6c477;
+      --muted: #8f978b;
+      --white: #fffdf7;
+      --line: rgba(230, 196, 119, .24);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; overflow-x: hidden; background: var(--ink); color: var(--white); font-family: var(--sans); line-height: 1.65; }
+    body:before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .18; background-image: radial-gradient(rgba(168,244,108,.28) .7px, transparent .7px); background-size: 22px 22px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topline { border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .topline-inner { min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .topline span:last-child { color: var(--gold); }
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(16, 19, 15, .88); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nav-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: #000; }
+    .brand-text { font-weight: 700; font-size: 14px; letter-spacing: .03em; line-height: 1.2; }
+    .brand-text small { display: block; color: var(--gold); font-weight: 500; font-size: 10px; letter-spacing: .11em; margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: #c5cabe; font-size: 13px; }
+    .nav-links a { position: relative; padding: 7px 0; transition: color .2s ease; }
+    .nav-links a:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-links a:hover, .nav-links a.is-active { color: var(--lime); }
+    .nav-links a:hover:after, .nav-links a.is-active:after { transform: scaleX(1); }
+    .nav-links a:hover { color: var(--lime); }
+    .translate-wrap { min-width: 135px; }
+    .translate-label { display: block; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .1em; line-height: 1; margin-bottom: 5px; text-transform: uppercase; }
+    #google_translate_element { color: var(--ink); }
+    .goog-te-gadget { font-family: var(--sans) !important; font-size: 0 !important; }
+    .goog-te-gadget .goog-te-combo { width: 100%; margin: 0; border: 1px solid rgba(255,255,255,.18); border-radius: 3px; background: var(--ink-soft); color: var(--white); padding: 8px 9px; font: 12px var(--sans); }
+    .goog-logo-link, .goog-te-gadget span { display: none !important; }
+    .hero { position: relative; overflow: hidden; min-height: 690px; display: flex; align-items: center; background: radial-gradient(circle at 78% 22%, rgba(115,227,58,.11), transparent 27%), linear-gradient(130deg, #10130f 0%, #151b14 60%, #202b1c 100%); }
+    .hero:before { content: ""; position: absolute; width: 520px; height: 520px; right: -150px; bottom: -250px; border: 1px solid rgba(168,244,108,.22); border-radius: 50%; box-shadow: 0 0 0 28px rgba(168,244,108,.035), 0 0 0 80px rgba(168,244,108,.025); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 60px; padding: 90px 0 96px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--lime); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--lime); }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; line-height: 1.08; }
+    h1 { max-width: 690px; font-size: clamp(48px, 7vw, 86px); letter-spacing: -.045em; margin: 22px 0 24px; }
+    h1 em { color: var(--lime); font-style: normal; }
+    .hero-lead { max-width: 560px; color: #c3cbbc; font-size: 18px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .btn { position: relative; overflow: hidden; border: 1px solid transparent; border-radius: 2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 18px; font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:after { content: ""; position: absolute; inset: 0 auto 0 -120%; width: 60%; transform: skewX(-18deg); background: rgba(255,255,255,.25); transition: left .55s ease; }
+    .btn:hover:after { left: 135%; }
+    .btn i, .author-link i, .map-link i, .contact-detail a i { font-size: 14px; line-height: 1; }
+    .click-ripple { position: fixed; z-index: 50; border-radius: 50%; pointer-events: none; background: rgba(255,255,255,.45); transform: scale(0); animation: click-ripple .55s ease-out forwards; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--lime); color: var(--ink); }
+    .btn-primary:hover { background: var(--lime-strong); }
+    .btn-ghost { border-color: rgba(230,196,119,.5); color: var(--gold); }
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(230,196,119,.08); }
+    .hero-art { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .hero-art:before { content: ""; position: absolute; inset: 15% 2% 5%; background: #0c0f0b; border-radius: 50% 50% 48% 48%; opacity: .7; border: 1px solid rgba(230,196,119,.16); }
+    .hero-logo { position: relative; width: min(390px, 80%); filter: drop-shadow(0 22px 38px rgba(0,0,0,.4)); animation: drift 7s ease-in-out infinite; }
+    @keyframes drift { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    .ticker { background: var(--lime); color: var(--ink); overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .ticker-inner { overflow: hidden; padding: 12px 0; }
+    .ticker-track { display: flex; width: max-content; animation: ticker-marquee 24s linear infinite; }
+    .ticker-group { display: flex; flex-shrink: 0; gap: 42px; padding-right: 42px; }
+    @keyframes ticker-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    section { padding: 112px 0; }
+    .section-kicker { color: var(--lime-strong); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 15px; }
+    .section-title { font-size: clamp(34px, 5vw, 60px); letter-spacing: -.035em; }
+    .section-intro { max-width: 625px; color: #aeb7a8; font-size: 17px; margin: 20px 0 0; }
+    .manifesto { background: var(--paper); color: var(--ink); }
+    .manifesto-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 80px; }
+    .manifesto .section-intro { color: #5b6256; }
+    .quote { font-family: var(--serif); font-size: clamp(29px, 4vw, 48px); line-height: 1.2; letter-spacing: -.025em; color: #20281e; margin: 0; }
+    .quote strong { color: #4cae27; }
+    .quote-mark { color: var(--gold); font-size: 80px; line-height: .4; display: block; margin-bottom: 24px; }
+    .beliefs { margin-top: 40px; border-top: 1px solid #cbc1ab; padding-top: 22px; color: #5b6256; font-size: 14px; }
+    .beliefs b { color: var(--ink); }
+    .vision-mission { background: #171c15; }
+    .vm-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; margin-top: 54px; }
+    .vision-card { border-left: 2px solid var(--lime); padding-left: 26px; }
+    .vision-card h3, .mission h3 { font-size: 30px; color: var(--gold); margin-bottom: 18px; }
+    .vision-card p { color: #c2c9bd; font-size: 16px; margin: 0; }
+    .mission-list { list-style: none; padding: 0; margin: 0; counter-reset: mission; }
+    .mission-list li { counter-increment: mission; display: grid; grid-template-columns: 34px 1fr; gap: 15px; padding: 0 0 19px; margin-bottom: 19px; border-bottom: 1px solid rgba(255,255,255,.09); color: #c2c9bd; font-size: 14px; }
+    .mission-list li:before { content: counter(mission, decimal-leading-zero); color: var(--lime); font-size: 12px; font-weight: 700; padding-top: 3px; }
+    .books { background: var(--paper); color: var(--ink); }
+    .books .section-intro { color: #5b6256; }
+    .books-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 48px; }
+    .books-note { max-width: 235px; color: #6e7669; font-size: 13px; }
+    .book-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .book-card { min-width: 0; background: #fffdf7; border: 1px solid #ded4bf; transition: transform .25s ease, box-shadow .25s ease; }
+    .book-card:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(61, 55, 39, .12); }
+    .book-card:hover .book-cover { background-size: 108%; }
+    .book-cover { min-height: 280px; padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #fff; background-size: cover; background-position: center; }
+    .book-cover:before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 9, .16), rgba(8, 12, 9, .48)); }
+    .book-cover:after { content: ""; position: absolute; width: 160px; height: 160px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; right: -58px; bottom: -48px; box-shadow: 0 0 0 20px rgba(255,255,255,.07), 0 0 0 45px rgba(255,255,255,.05); }
+    .cover-1 { background: linear-gradient(145deg, #343b69, #111630); }
+    .cover-2 { background: linear-gradient(145deg, #c58b48, #663d20); }
+    .cover-3 { background: linear-gradient(145deg, #bd5145, #521f29); }
+    .cover-4 { background: linear-gradient(145deg, #3d8d82, #123f3a); }
+    .cover-1, .cover-2, .cover-3, .cover-4 { background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .cover-tag { position: relative; z-index: 1; font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--lime); }
+    .cover-title { display: none; }
+    .cover-author { position: relative; z-index: 1; font-size: 11px; color: rgba(255,255,255,.88); }
+    .book-info { padding: 18px; }
+    .book-info h3 { font-family: var(--sans); font-size: 16px; line-height: 1.3; margin-bottom: 14px; }
+    .book-info .btn { padding: 9px 11px; font-size: 11px; width: 100%; }
+    .author-link { display: inline-block; margin-top: 13px; color: #4a9c2c; font-size: 11px; font-weight: 700; }
+    .author-link:hover { color: #286d18; text-decoration: underline; }
+    .founder { background: #e4d7be; color: var(--ink); }
+    .founder-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 78px; align-items: center; }
+    .founder-photo { position: relative; min-height: 580px; }
+    .founder-photo img { width: 85%; height: 560px; display: block; object-fit: cover; object-position: center top; filter: saturate(.78); }
+    .photo-accent { position: absolute; width: 76%; height: 82%; left: 15%; top: 8%; border: 1px solid var(--gold); transform: translate(28px, 25px); pointer-events: none; }
+    .founder-copy .section-title { color: #20291d; }
+    .founder-copy .section-kicker { color: #4cae27; }
+    .founder-copy p { color: #4f594b; font-size: 15px; }
+    .founder-copy .lead { color: #283123; font-family: var(--serif); font-size: 23px; line-height: 1.35; }
+    .bio { max-height: 290px; overflow: auto; padding-right: 18px; margin-top: 26px; }
+    .bio::-webkit-scrollbar { width: 5px; }
+    .bio::-webkit-scrollbar-thumb { background: #ad9a76; }
+    .impact { background: var(--lime); color: var(--ink); padding: 44px 0; }
+    .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .impact-item { border-left: 1px solid rgba(16,19,15,.25); padding-left: 20px; }
+    .impact-item strong { display: block; font-family: var(--serif); font-size: 27px; }
+    .impact-item span { font-size: 13px; color: #35472d; }
+    .contact { background: #10130f; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+    .contact .section-title { max-width: 580px; }
+    .contact p { color: #aeb7a8; max-width: 490px; }
+    .contact-detail { border-top: 1px solid var(--line); padding-top: 22px; color: #c8d0c2; font-size: 14px; }
+    .contact-detail strong { display: block; color: var(--gold); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 7px; }
+    .contact-detail a { display: flex; align-items: center; gap: 8px; color: var(--lime); margin-top: 7px; }
+    .contact-detail a:hover { color: var(--white); }
+    .contact-detail .map-link { display: inline-flex; margin-top: 19px; border-bottom: 1px solid var(--gold); color: var(--gold); font-weight: 700; }
+    .contact-detail .map-link:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+    footer { padding: 26px 0; border-top: 1px solid var(--line); color: #778171; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 20; background: rgba(8,10,8,.88); padding: 30px; opacity: 0; }
+    .modal.is-open { display: grid; place-items: center; animation: modal-in .25s ease forwards; }
+    .modal-box { width: min(1050px, 100%); height: min(88vh, 820px); background: var(--paper); padding: 13px; position: relative; }
+    .modal-bar { height: 40px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; padding: 0 4px 10px; }
+    .modal-close { border: 0; background: none; color: var(--ink); cursor: pointer; font-size: 24px; line-height: 1; }
+    .modal iframe { width: 100%; height: calc(100% - 40px); border: 0; background: #fff; }
+    .profile-modal-box { width: min(1050px, 100%); height: min(88vh, 820px); background: var(--paper); color: var(--ink); padding: 13px; position: relative; overflow: hidden; }
+    .profile-modal-content { height: calc(100% - 40px); overflow: auto; padding: 12px 22px 28px; }
+    .profile-modal-content::-webkit-scrollbar { width: 5px; }
+    .profile-modal-content::-webkit-scrollbar-thumb { background: #ad9a76; }
+    .profile-intro { display: grid; grid-template-columns: 240px 1fr; gap: 34px; align-items: start; margin: 8px 0 34px; }
+    .profile-intro img { width: 240px; height: 310px; object-fit: cover; object-position: center top; filter: saturate(.8); }
+    .profile-intro h2 { color: #20291d; font-size: clamp(30px, 4vw, 50px); margin-bottom: 10px; }
+    .profile-role { color: #4a9c2c; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .profile-modal-content h3 { color: #4a9c2c; font-family: var(--sans); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin: 30px 0 9px; }
+    .profile-modal-content p { color: #4f594b; font-size: 14px; line-height: 1.75; margin: 0 0 14px; }
+    .profile-quote { border-left: 2px solid var(--gold); color: #283123 !important; font-family: var(--serif); font-size: 25px !important; line-height: 1.35 !important; padding: 8px 0 8px 20px; margin: 24px 0 !important; }
+    section[id] { scroll-margin-top: 96px; }
+    .reveal-item { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes modal-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes click-ripple { to { opacity: 0; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal-item { opacity: 1; transform: none; }
+      .ticker-track { animation: ticker-marquee 42s linear infinite !important; }
+    }
+    @media (max-width: 900px) {
+      .nav-inner { flex-wrap: wrap; row-gap: 10px; padding: 10px 0; }
+      .nav-links { display: flex; order: 3; width: 100%; overflow-x: auto; gap: 20px; padding-bottom: 3px; white-space: nowrap; scrollbar-width: thin; }
+      .nav-links::-webkit-scrollbar { height: 3px; }
+      .nav-links::-webkit-scrollbar-thumb { background: var(--gold); }
+      .hero-grid, .manifesto-grid, .vm-grid, .founder-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero { min-height: auto; }
+      .hero-grid { padding: 74px 0; }
+      .hero-art { min-height: 300px; }
+      .hero-logo { width: 280px; }
+      .manifesto-grid { gap: 45px; }
+      .book-grid { grid-template-columns: repeat(2, 1fr); }
+      .founder-photo { min-height: 480px; }
+      .founder-photo img { height: 460px; width: 88%; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 1160px); }
+      .topline-inner { font-size: 9px; }
+      .topline span:first-child { display: none; }
+      .nav-inner { min-height: 68px; }
+      .brand img { width: 38px; height: 38px; }
+      .brand-text { font-size: 12px; }
+      .brand-text small { font-size: 8px; letter-spacing: .08em; }
+      .translate-wrap { min-width: 108px; width: 108px; }
+      .translate-label { font-size: 8px; letter-spacing: .06em; }
+      .nav-links { gap: 16px; font-size: 11px; }
+      section { padding: 78px 0; }
+      h1 { font-size: 49px; }
+      .hero-lead { font-size: 16px; }
+      .books-head { display: block; }
+      .books-note { margin-top: 18px; }
+      .book-grid { gap: 10px; }
+      .book-cover { min-height: 220px; padding: 15px 13px; }
+      .cover-title { font-size: 22px; }
+      .book-info { padding: 13px; }
+      .book-info h3 { font-size: 13px; }
+      .impact-grid { grid-template-columns: 1fr; gap: 18px; }
+      .footer-inner { display: block; }
+      .footer-inner span { display: block; margin-top: 5px; }
+      .modal { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>Bogor, Jawa Barat - Indonesia</span><span>Rumah bagi gagasan yang berarti</span></div></div>
+  <nav aria-label="Navigasi utama">
+    <div class="container nav-inner">
+      <a class="brand" href="#beranda">
+        <img src="01_publisher-logo.png" alt="Logo Penerbit Al Azhar Int CIC">
+        <span class="brand-text">PENERBIT AL AZHAR<small>INTERNATIONAL CITRA INDAH CITY</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#tentang">Tentang</a><a href="#buku">Koleksi</a><a href="#pendiri">Pendiri</a><a href="#kontak">Kontak</a>
+      </div>
+      <div class="translate-wrap" aria-label="Change language"><span class="translate-label">Change language</span><div id="google_translate_element"></div></div>
+    </div>
+  </nav>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Penerbitan dengan tujuan</div>
+          <h1>Menerbitkan <em>gagasan,</em><br>mencerdaskan generasi.</h1>
+          <p class="hero-lead">Kami merawat ide, mengolah pengetahuan, dan menghadirkan karya yang membantu Indonesia membaca masa depan dengan lebih jernih.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#buku">Jelajahi koleksi <i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></a><a class="btn btn-ghost" href="#tentang"><i class="fi fi-rr-info" aria-hidden="true"></i> Kenali kami</a></div>
+        </div>
+        <div class="hero-art"><img class="hero-logo" src="01_publisher-logo.png" alt="Logo Yayasan Al Azhar International Citra Indah City"></div>
+      </div>
+    </section>
+    <div class="ticker"><div class="container ticker-inner"><div class="ticker-track"><div class="ticker-group"><span>Literasi</span><span>&#8226;</span><span>Pengetahuan</span><span>&#8226;</span><span>Budaya</span><span>&#8226;</span><span>Gagasan Indonesia</span><span>&#8226;</span><span>Inspirasi</span><span>&#8226;</span><span>Integritas</span><span>&#8226;</span></div><div class="ticker-group" aria-hidden="true"><span>Literasi</span><span>&#8226;</span><span>Pengetahuan</span><span>&#8226;</span><span>Budaya</span><span>&#8226;</span><span>Gagasan Indonesia</span><span>&#8226;</span><span>Inspirasi</span><span>&#8226;</span><span>Integritas</span><span>&#8226;</span></div></div></div></div>
+
+    <section class="manifesto" id="tentang">
+      <div class="container manifesto-grid">
+        <div><div class="section-kicker">Tentang kami</div><h2 class="section-title">Buku sebagai<br>jejak peradaban.</h2><p class="section-intro">Penerbit Al Azhar Int CIC adalah perusahaan penerbitan yang tumbuh dari Kabupaten Bogor dengan pandangan yang melampaui batas wilayah.</p><div class="beliefs"><b>Yang kami percaya</b><br>Setiap gagasan yang dirawat dengan baik dapat menjadi pengetahuan yang menggerakkan perubahan.</div></div>
+        <div><span class="quote-mark">“</span><p class="quote">Kami menerbitkan karya yang <strong>edukatif, intelektual, berbudaya,</strong> dan bermanfaat bagi masyarakat - untuk dibaca hari ini dan diwariskan esok hari.</p></div>
+      </div>
+    </section>
+
+    <section class="vision-mission" id="visi-misi">
+      <div class="container"><div class="section-kicker">Arah langkah</div><h2 class="section-title">Nilai yang menuntun<br>setiap halaman.</h2>
+        <div class="vm-grid"><div class="vision-card"><h3>Visi</h3><p>Menjadi perusahaan penerbitan buku Indonesia yang profesional, terpercaya, inovatif, dan berwawasan global dalam menghadirkan karya-karya bermutu untuk mencerdaskan kehidupan bangsa, mengembangkan budaya literasi, serta menyebarluaskan dan mengamalkan ilmu pengetahuan dan gagasan yang bernilai bagi generasi masa kini dan masa depan.</p></div>
+          <div class="mission"><h3>Misi</h3><ol class="mission-list"><li>Menerbitkan buku berkualitas yang memiliki nilai edukatif, intelektual, budaya, moral, dan kemanfaatan bagi masyarakat.</li><li>Menjadi rumah bagi para penulis dan pemikir Indonesia melalui layanan penerbitan yang profesional, transparan, dan berintegritas.</li><li>Mendorong budaya membaca dan menulis, khususnya di Kabupaten Bogor dan Jawa Barat, serta memperkuat ekosistem literasi nasional.</li><li>Mengembangkan penerbitan berbasis teknologi: buku cetak, e-book, audiobook, dan konten digital.</li><li>Mengangkat potensi, pemikiran, sejarah, budaya, dan kearifan lokal Indonesia ke panggung nasional dan internasional.</li><li>Membangun jejaring dengan penulis, akademisi, pendidik, pemerintah, komunitas, perguruan tinggi, dan institusi.</li><li>Menerapkan tata kelola perusahaan yang profesional, berkelanjutan, kreatif, dan berorientasi pada kepuasan pembaca serta penulis.</li><li>Membangun penerbitan dari Kabupaten Bogor yang mampu bersaing secara nasional dengan wawasan internasional.</li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="books" id="buku"><div class="container"><div class="books-head"><div><div class="section-kicker">Pilihan karya</div><h2 class="section-title">Baca sebagian,<br>temukan lebih banyak.</h2><p class="section-intro">Empat sampel buku bahasa Inggris untuk membuka percakapan lintas budaya. Klik tombol untuk melihat pratinjau PDF.</p></div><p class="books-note">Koleksi digital yang bisa dibaca langsung dari browser Anda.</p></div>
+      <div class="book-grid">
+        <article class="book-card"><div class="book-cover cover-1" style="background-image: url('book-01-cover.png')"><span class="cover-tag">Language / 01</span><span class="cover-title">Synonyms<br>&amp; Antonyms</span><span class="cover-author">Penerbit Al Azhar Int CIC</span></div><div class="book-info"><h3>Synonyms and Antonyms</h3><button class="btn btn-primary preview-btn" data-title="Synonyms and Antonyms" data-pdf="sample_book_01_SYNONYMS-and-ANTONYMS.pdf"><i class="fi fi-rr-eye" aria-hidden="true"></i> Preview PDF</button><a class="author-link profile-btn" href="#profil-penulis"><i class="fi fi-rr-user" aria-hidden="true"></i> Profil penulis &rarr;</a></div></article>
+        <article class="book-card"><div class="book-cover cover-2" style="background-image: url('book-02-cover.png')"><span class="cover-tag">Language / 02</span><span class="cover-title">American<br>&amp; British<br>English</span><span class="cover-author">Penerbit Al Azhar Int CIC</span></div><div class="book-info"><h3>Differences Between American and British English</h3><button class="btn btn-primary preview-btn" data-title="Differences Between American and British English" data-pdf="sample_book_02_Differences-Between-American-and-British-English.pdf"><i class="fi fi-rr-eye" aria-hidden="true"></i> Preview PDF</button><a class="author-link profile-btn" href="#profil-penulis"><i class="fi fi-rr-user" aria-hidden="true"></i> Profil penulis &rarr;</a></div></article>
+        <article class="book-card"><div class="book-cover cover-3" style="background-image: url('book-03-cover.png')"><span class="cover-tag">Language / 03</span><span class="cover-title">American<br>Idioms<br>&amp; Phrases</span><span class="cover-author">Penerbit Al Azhar Int CIC</span></div><div class="book-info"><h3>American Idioms and Phrases</h3><button class="btn btn-primary preview-btn" data-title="American Idioms and Phrases" data-pdf="sample_book_03_AMERICAN-IDIOMS-&-PHRASES.pdf"><i class="fi fi-rr-eye" aria-hidden="true"></i> Preview PDF</button><a class="author-link profile-btn" href="#profil-penulis"><i class="fi fi-rr-user" aria-hidden="true"></i> Profil penulis &rarr;</a></div></article>
+        <article class="book-card"><div class="book-cover cover-4" style="background-image: url('book-04-cover.png')"><span class="cover-tag">Language / 04</span><span class="cover-title">American<br>Slang</span><span class="cover-author">Penerbit Al Azhar Int CIC</span></div><div class="book-info"><h3>American Slang</h3><button class="btn btn-primary preview-btn" data-title="American Slang" data-pdf="sample_book_04_AMERICAN-SLANG.pdf"><i class="fi fi-rr-eye" aria-hidden="true"></i> Preview PDF</button><a class="author-link profile-btn" href="#profil-penulis"><i class="fi fi-rr-user" aria-hidden="true"></i> Profil penulis &rarr;</a></div></article>
+      </div>
+    </div></section>
+
+    <section class="founder" id="pendiri"><div class="container founder-grid"><div class="founder-photo"><img src="02_founder_alex-muhyiddin.jpg" alt="H. Alex Muhyiddin di perpustakaan"><span class="photo-accent"></span></div><div class="founder-copy"><div class="section-kicker">Di balik penerbit</div><h2 class="section-title">H. Alex<br>Muhyiddin</h2><p class="lead">Pengusaha, penulis, dan intelektual dengan wawasan global.</p><div class="bio"><p>H. Alex Muhyiddin, S.E., Ak., MBA lahir di Pati, Jawa Tengah, pada 5 Maret 1959. Berasal dari keluarga dan lingkungan budaya Jawa, beliau memiliki garis keturunan yang menurut tradisi keluarga terhubung dengan Raden Patah serta Sunan Ampel, salah satu Wali Songo, dan merupakan keturunan generasi ke-13.</p><p>Perjalanan pendidikannya membawanya ke Puncel, Yogyakarta, Salatiga, dan Rembang, hingga menyelesaikan pendidikan di SMA Negeri 1 Salatiga. Beliau kemudian menempuh bidang Ekonomi Akuntansi di Universitas Jayabaya dan meraih gelar Master of Business Administration (MBA) di Amerika Serikat.</p><p>Selama kurang lebih 30 tahun di Amerika Serikat, Alex Muhyiddin mendirikan dan mengembangkan perusahaan di bidang transportasi/taksi dan perbengkelan. Pengalaman bisnis dan manajerial tersebut memperluas cara pandangnya terhadap dunia usaha dan perkembangan global.</p><p>Menulis telah menjadi bagian dari perjalanan intelektualnya sejak 1990. Setelah kembali ke Indonesia pada 2010, pengalaman internasionalnya dipadukan dengan kecintaan pada tanah air dan akar budaya Indonesia.</p><p>Bagi beliau, pendidikan memberikan pengetahuan, pengalaman memberikan kebijaksanaan, dan menulis memberikan kesempatan untuk mewariskan keduanya. Kini, pengalaman itu menjadi landasan untuk berkarya melalui dunia literasi dan penerbitan.</p></div></div></div></section>
+
+    <div class="impact"><div class="container impact-grid"><div class="impact-item"><strong>1990</strong><span>Awal perjalanan menulis</span></div><div class="impact-item"><strong>2010</strong><span>Pendiri kembali dari Amerika ke Indonesia</span></div><div class="impact-item"><strong>2026</strong><span>Penerbit mulai beroperasi dari Bogor</span></div></div></div>
+
+    <section class="contact" id="kontak"><div class="container contact-grid"><div><div class="section-kicker">Mari terhubung</div><h2 class="section-title">Punya gagasan<br>untuk diterbitkan?</h2><p>Kami terbuka untuk bertemu dengan penulis, pendidik, akademisi, komunitas, dan siapa pun yang percaya bahwa pengetahuan layak dibagikan.</p></div><div class="contact-detail"><strong>Penerbit Al Azhar Int CIC</strong><span>Cluster Bukit Agave blok I.26/106<br>Sukamaju, Kec. Jonggol<br>Kab. Bogor 16830</span><a href="tel:+628817978543"><i class="fi fi-rr-phone-call" aria-hidden="true"></i> 0881 7978 543</a><a href="mailto:penerbitalazharintcic@gmail.com"><i class="fi fi-rr-envelope" aria-hidden="true"></i> penerbitalazharintcic@gmail.com</a><a href="https://www.penerbitalazharintcic.com" target="_blank" rel="noopener"><i class="fi fi-rr-globe" aria-hidden="true"></i> www.penerbitalazharintcic.com</a><a class="map-link" href="https://maps.app.goo.gl/vPridCdnkHzFWsWF7" target="_blank" rel="noopener"><i class="fi fi-rr-marker" aria-hidden="true"></i> Buka lokasi di Google Maps &rarr;</a></div></div></section>
+  </main>
+  <footer><div class="container footer-inner"><span>&copy; 2026 Penerbit Al Azhar Int CIC</span><span>Menerbitkan Gagasan, Mencerdaskan Generasi.</span></div></footer>
+
+  <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-bar"><span id="modalTitle">Preview buku</span><button class="modal-close" id="closeModal" aria-label="Tutup preview">&times;</button></div><iframe id="pdfFrame" title="Preview PDF buku"></iframe></div></div>
+  <div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="profile-modal-box"><div class="modal-bar"><span>Profil penulis</span><button class="modal-close" id="closeProfile" aria-label="Tutup profil penulis">&times;</button></div><div class="profile-modal-content"><div class="profile-intro"><img src="03_writer_alex-muhyiddin.jpg" alt="H. Alex Muhyiddin, author and founder"><div><div class="profile-role">Author / Founder / Chairman</div><h2 id="profileTitle">H. Alex<br>Muhyiddin</h2><p>Indonesian entrepreneur, author, and business professional with a global outlook and a lifelong commitment to writing and knowledge.</p></div></div><p>H. Alex Muhyiddin is an Indonesian entrepreneur, author, and business professional whose life and career have been shaped by a distinctive combination of Indonesian heritage, academic achievement, international experience, and a lifelong commitment to writing and knowledge.</p><p>Born in Pati, Central Java, on March 5, 1959, he grew up within the rich cultural heritage of Java. According to his family lineage, he is a thirteenth-generation descendant of Raden Patah and Sunan Ampel, one of the revered Wali Songo. This heritage has become an important part of his personal identity and appreciation of Indonesia's history, culture, and intellectual traditions.</p><p>His educational journey took him across several cities in Java. After completing his primary education in Puncel, he continued his studies in Yogyakarta and Salatiga, followed by secondary education in Rembang, before completing his high-school education at SMA Negeri 1 Salatiga.</p><p>He subsequently pursued higher education at Universitas Jayabaya, majoring in Economics and Accounting. His pursuit of knowledge later brought him to the United States, where he earned a Master of Business Administration (MBA) and gained extensive exposure to international business practices and entrepreneurial culture.</p><p>The United States became a defining chapter in his professional journey. Over approximately three decades, Alex Muhyiddin built businesses and developed entrepreneurial experience in the American environment. Among his ventures were companies operating in the taxi transportation and automotive workshop sectors. These experiences strengthened his understanding of business development, management, operations, entrepreneurship, and the importance of adaptability in a competitive global marketplace.</p><h3>A Lifelong Commitment to Writing</h3><p>Long before establishing his publishing venture, Alex Muhyiddin began writing in 1990. At that time, he was regarded as one of the youngest Indonesian writers of his generation, embarking on a literary and intellectual journey at an unusually early stage of his life.</p><p>For him, writing was never merely a creative activity. It became a vehicle for recording experience, developing ideas, sharing knowledge, and preserving perspectives for future generations. His commitment to writing, which began in 1990, has remained an important thread throughout his personal and professional journey.</p><p>This early beginning is particularly significant because it demonstrates that his involvement in publishing is not a recent business interest, but the continuation of a longstanding intellectual commitment spanning more than three decades.</p><p>After approximately 30 years in the United States, he returned to Indonesia in 2010, bringing with him a broad international perspective and a wealth of professional and life experience. His return marked a new chapter in his journey, one that increasingly connected his international experience with his enduring appreciation for Indonesian society, culture, education, and knowledge.</p><h3>Building an Institution for Ideas</h3><p>In 2026, Alex Muhyiddin embarked on a new chapter of entrepreneurship through the establishment of a publishing company in Bogor Regency, Indonesia.</p><p>The venture represents a natural convergence of his lifelong interests: education, business, writing, knowledge, and the desire to contribute to the development of Indonesian literacy.</p><p>As Founder and Chairman, he envisions publishing not merely as a commercial enterprise, but as an institution for ideas, a platform where knowledge, experience, creativity, and diverse perspectives can be transformed into books that create meaningful value for readers and society.</p><p>His international experience has shaped a philosophy that great ideas should not be limited by geography. From a journey that began in Central Java, continued through education and entrepreneurship in America, and ultimately returned to Indonesia, he seeks to build a publishing institution rooted in Indonesian values while maintaining a global outlook.</p><p class="profile-quote">“Knowledge creates value. Experience creates perspective. Writing creates legacy.”</p><p>Today, Alex Muhyiddin continues to write, develop ideas, and build institutions that he hopes will contribute to a stronger culture of reading, learning, and intellectual development in Indonesia.</p><p>From Indonesia to America and back to Indonesia, his journey represents more than a geographical passage. It is a lifelong pursuit of knowledge, enterprise, experience, and meaningful contribution.</p></div></div></div>
+  <script>
+    const modal = document.getElementById('previewModal');
+    const frame = document.getElementById('pdfFrame');
+    const modalTitle = document.getElementById('modalTitle');
+    document.querySelectorAll('.preview-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        modalTitle.textContent = button.dataset.title;
+        frame.src = button.dataset.pdf;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closePreview() {
+      modal.classList.remove('is-open');
+      frame.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeModal').addEventListener('click', closePreview);
+    modal.addEventListener('click', (event) => { if (event.target === modal) closePreview(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePreview(); });
+    const profileModal = document.getElementById('profileModal');
+    function closeProfile() {
+      profileModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.profile-btn').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        profileModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    document.getElementById('closeProfile').addEventListener('click', closeProfile);
+    profileModal.addEventListener('click', (event) => { if (event.target === profileModal) closeProfile(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeProfile(); });
+    const navigationLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const navigationSections = navigationLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const setActiveNavigation = (id) => navigationLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`));
+    const easeOutCubic = (progress) => 1 - Math.pow(1 - progress, 3);
+    navigationLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        const start = window.scrollY;
+        const destination = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 84);
+        const distance = destination - start;
+        const duration = Math.min(900, Math.max(420, Math.abs(distance) * .65));
+        const startTime = performance.now();
+        setActiveNavigation(target.id);
+        history.pushState(null, '', link.getAttribute('href'));
+        const animateScroll = (currentTime) => {
+          const progress = Math.min(1, (currentTime - startTime) / duration);
+          window.scrollTo(0, start + distance * easeOutCubic(progress));
+          if (progress < 1) window.requestAnimationFrame(animateScroll);
+        };
+        window.requestAnimationFrame(animateScroll);
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      const navigationObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) setActiveNavigation(entry.target.id); });
+      }, { rootMargin: '-30% 0px -55% 0px' });
+      navigationSections.forEach((section) => navigationObserver.observe(section));
+    }
+    const initialSection = window.location.hash.slice(1);
+    if (initialSection && navigationSections.some((section) => section.id === initialSection)) setActiveNavigation(initialSection);
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('a, button');
+      if (!target) return;
+      const size = Math.max(target.offsetWidth, target.offsetHeight) * 1.7;
+      const ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - size / 2}px`;
+      ripple.style.top = `${event.clientY - size / 2}px`;
+      document.body.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 600);
+    });
+    const revealItems = document.querySelectorAll('.section-kicker, .section-title, .section-intro, .quote, .vision-card, .mission, .book-card, .founder-photo, .founder-copy, .impact-item, .contact-detail');
+    revealItems.forEach((item, index) => {
+      item.classList.add('reveal-item');
+      item.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+    });
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'id', includedLanguages: 'en,ar,zh-CN,es,fr,de,ja,ko,ms,pt,ru,hi,tr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
